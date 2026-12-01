@@ -19,6 +19,7 @@ size = Vector3(0.06, 0.06, 1.8)
 
 [node name="Projectile" type="Area3D"]
 script = ExtResource("1_mwr3u")
+blast_radius = 2.0
 
 [node name="ProjectileMesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("SphereMesh_va05o")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6n0ts0olllkr"]
+
+[ext_resource type="Script" uid="uid://dqh06ub70q0f8" path="res://scripts/Asset/pickup_truck.gd" id="1_bel24"]
+[ext_resource type="PackedScene" uid="uid://bhalnjdtf7ttp" path="res://assets/afghan_kit3/pickup_truck.glb" id="2_3vshp"]
+[ext_resource type="PackedScene" uid="uid://df581jj3l0qb5" path="res://assets/afghan_kit3/pickup_wreck.glb" id="3_fcvy5"]
+
+[node name="Pickup_truck_with_damage" type="Node3D"]
+script = ExtResource("1_bel24")
+
+[node name="pickup_truck" parent="." instance=ExtResource("2_3vshp")]
+
+[node name="pickup_wreck" parent="." instance=ExtResource("3_fcvy5")]
+visible = false
+
+[editable path="pickup_truck"]
+[editable path="pickup_wreck"]

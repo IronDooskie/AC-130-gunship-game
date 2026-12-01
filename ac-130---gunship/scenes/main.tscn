@@ -20,6 +20,8 @@ material = SubResource("StandardMaterial3D_0wfyh")
 shader = ExtResource("5_o6xl0")
 shader_parameter/contrast = 1.8
 shader_parameter/brightness = 0.0
+shader_parameter/thermal_gamma = 1.7
+shader_parameter/shadow_lift = 0.08
 shader_parameter/vignette_strength = 0.35
 
 [node name="Main" type="Node3D"]
