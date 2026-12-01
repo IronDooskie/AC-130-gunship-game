@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bl3c8vaagx0v7"]
+
+[ext_resource type="Script" uid="uid://ccmwjarb55g6" path="res://scripts/weapons/impact_effect.gd" id="1_1oywc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyqy3"]
+shading_mode = 0
+albedo_color = Color(0.7698078, 0.38594085, 0.20047426, 1)
+grow_amount = 1.079
+
+[sub_resource type="SphereMesh" id="SphereMesh_1oywc"]
+material = SubResource("StandardMaterial3D_cyqy3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1oywc"]
+emission_shape_offset = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_7spmk"]
+size = Vector2(0.08, 0.08)
+
+[node name="ImpactEffect" type="Node3D"]
+transform = Transform3D(2.295, 0, 0, 0, 2.295, 0, 0, 0, 2.295, 0, 0, 0)
+script = ExtResource("1_1oywc")
+
+[node name="ExplosionMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_1oywc")
+
+[node name="Sparks" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 35
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_1oywc")
+draw_pass_1 = SubResource("QuadMesh_7spmk")

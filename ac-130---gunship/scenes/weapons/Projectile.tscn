@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8rkrgjjojp63"]
+
+[ext_resource type="Script" uid="uid://dq7iexgt2dd4c" path="res://scripts/weapons/projectile.gd" id="1_mwr3u"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_va05o"]
+radius = 0.12
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mwr3u"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwr3u"]
+shading_mode = 0
+albedo_color = Color(0.9823032, 0.5397405, 0.091875665, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s52oo"]
+material = SubResource("StandardMaterial3D_mwr3u")
+size = Vector3(0.06, 0.06, 1.8)
+
+[node name="Projectile" type="Area3D"]
+script = ExtResource("1_mwr3u")
+
+[node name="ProjectileMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_va05o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_mwr3u")
+
+[node name="TracerTrail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+mesh = SubResource("BoxMesh_s52oo")

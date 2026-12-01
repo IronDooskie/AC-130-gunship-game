@@ -1,0 +1,89 @@
+[gd_scene load_steps=12 format=3 uid="uid://buf407y1lby4e"]
+
+[ext_resource type="Script" uid="uid://ddirdw6ksg3bu" path="res://scripts/managers/main.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://nlqrl3cx4wrx" path="res://scripts/camera/oribit_controller.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bmnww64yhxs4s" path="res://scenes/town_1.tscn" id="2_tefeu"]
+[ext_resource type="Script" uid="uid://bknp2v05iv8dt" path="res://scripts/UI/aim_interface.gd" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://d3uiyeb8h8pu0" path="res://scripts/UI/crosshair.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://cyapq3nvu4axa" path="res://scripts/UI/hud.gd" id="3_tbgi4"]
+[ext_resource type="Shader" uid="uid://dn1p82l6a58re" path="res://scripts/Shaders/ThermalOptics.gdshader" id="5_o6xl0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbgi4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(1, 0.043137256, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+material = SubResource("StandardMaterial3D_0wfyh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tipki"]
+shader = ExtResource("5_o6xl0")
+shader_parameter/contrast = 1.8
+shader_parameter/brightness = 0.0
+shader_parameter/vignette_strength = 0.35
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_o5qli")
+
+[node name="Town1" parent="." instance=ExtResource("2_tefeu")]
+
+[node name="OribitController" type="Node3D" parent="."]
+script = ExtResource("2_0wfyh")
+
+[node name="TargetingCamera" type="Camera3D" parent="OribitController"]
+transform = Transform3D(1, 0, 0, 0, 0.656059, 0.75470966, 0, -0.7547096, 0.656059, 0, 40, 35)
+current = true
+fov = 60.0
+
+[node name="TargetBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="Target" type="MeshInstance3D" parent="TargetBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+mesh = SubResource("BoxMesh_0wfyh")
+skeleton = NodePath("../..")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_tbgi4")
+
+[node name="ThermalOverlay" type="ColorRect" parent="HUD"]
+material = SubResource("ShaderMaterial_tipki")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AimInterface" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("3_jyhfs")
+
+[node name="Crosshair" type="TextureRect" parent="HUD/AimInterface"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("3_sugp2")
+
+[node name="FireButton" type="Button" parent="HUD"]
+custom_minimum_size = Vector2(130, 80)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -149.59003
+offset_top = -98.34003
+offset_right = -19.590088
+offset_bottom = -18.340027
+grow_horizontal = 0
+grow_vertical = 0
+text = "FIRE"
